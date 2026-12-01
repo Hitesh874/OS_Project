@@ -33,3 +33,12 @@
 2026-12-01 09:17:05 | INFO     | aios_doctor.main:45 | ================================================================================
 2026-12-01 09:17:05 | INFO     | aios_doctor.main:50 | [+] Relational database schema verified and initialized.
 2026-12-01 09:18:18 | WARNING  | aios_doctor.main:113 | GET /favicon.ico -> 404 (0.5ms)
+2026-12-01 11:23:20 | INFO     | aios_doctor.main:39 | ================================================================================
+2026-12-01 11:23:20 | INFO     | aios_doctor.main:40 |   Starting AI-OS-Doctor Backend & Dashboard Engine
+2026-12-01 11:23:20 | INFO     | aios_doctor.main:41 |   Environment  : development
+2026-12-01 11:23:20 | INFO     | aios_doctor.main:42 |   Database URL : sqlite:///./ai_os_doctor.db
+2026-12-01 11:23:20 | INFO     | aios_doctor.main:43 |   Live UI      : http://0.0.0.0:8000/dashboard
+2026-12-01 11:23:20 | INFO     | aios_doctor.main:44 |   Swagger Docs : http://0.0.0.0:8000/docs
+2026-12-01 11:23:20 | INFO     | aios_doctor.main:45 | ================================================================================
+2026-12-01 11:23:20 | INFO     | aios_doctor.main:50 | [+] Relational database schema verified and initialized.
+2026-12-01 11:23:47 | WARNING  | aios_doctor.main:113 | GET /favicon.ico -> 404 (5.1ms)
