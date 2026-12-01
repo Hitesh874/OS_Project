@@ -1,0 +1,4 @@
+# AI-OS Doctor - Agent Lightweight Dependencies
+psutil>=5.9.8
+requests>=2.31.0
+

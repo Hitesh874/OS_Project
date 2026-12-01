@@ -1,0 +1,27 @@
+{
+  "model_type": "Isolation Forest (Unsupervised)",
+  "features": [
+    "cpu_percent",
+    "ram_percent",
+    "disk_percent",
+    "disk_write_mbs",
+    "disk_read_mbs",
+    "net_sent_kbs",
+    "net_recv_kbs",
+    "process_count",
+    "ctx_switches_per_sec",
+    "page_faults_per_sec"
+  ],
+  "n_samples": 72,
+  "confusion_matrix": {
+    "true_negatives": 37,
+    "false_positives": 6,
+    "false_negatives": 17,
+    "true_positives": 12
+  },
+  "precision": 0.6667,
+  "recall": 0.4138,
+  "f1_score": 0.5106,
+  "roc_auc": 0.6796,
+  "contamination": 0.25
+}

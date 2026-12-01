@@ -1,0 +1,84 @@
+{
+  "dataset_rows": 72,
+  "features": [
+    "cpu_percent",
+    "ram_percent",
+    "disk_percent",
+    "disk_write_mbs",
+    "disk_read_mbs",
+    "net_sent_kbs",
+    "net_recv_kbs",
+    "process_count",
+    "ctx_switches_per_sec",
+    "page_faults_per_sec"
+  ],
+  "baseline_model": {
+    "name": "Logistic Regression (L2 Regularized)",
+    "precision": 0.6,
+    "recall": 0.6667,
+    "f1_score": 0.6316,
+    "roc_auc": 0.735,
+    "confusion_matrix": {
+      "tn": 9,
+      "fp": 4,
+      "fn": 3,
+      "tp": 6
+    }
+  },
+  "champion_model": {
+    "name": "Random Forest Classifier (100 Trees)",
+    "precision": 0.5,
+    "recall": 0.6667,
+    "f1_score": 0.5714,
+    "roc_auc": 0.6752,
+    "confusion_matrix": {
+      "tn": 7,
+      "fp": 6,
+      "fn": 3,
+      "tp": 6
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "page_faults_per_sec",
+      "importance": 0.1375
+    },
+    {
+      "feature": "net_recv_kbs",
+      "importance": 0.135
+    },
+    {
+      "feature": "process_count",
+      "importance": 0.1175
+    },
+    {
+      "feature": "cpu_percent",
+      "importance": 0.1167
+    },
+    {
+      "feature": "ram_percent",
+      "importance": 0.107
+    },
+    {
+      "feature": "disk_write_mbs",
+      "importance": 0.1008
+    },
+    {
+      "feature": "disk_read_mbs",
+      "importance": 0.0992
+    },
+    {
+      "feature": "ctx_switches_per_sec",
+      "importance": 0.0967
+    },
+    {
+      "feature": "net_sent_kbs",
+      "importance": 0.0897
+    },
+    {
+      "feature": "disk_percent",
+      "importance": 0.0
+    }
+  ],
+  "champion_selected": "Random Forest Classifier"
+}

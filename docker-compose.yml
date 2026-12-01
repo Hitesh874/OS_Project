@@ -1,0 +1,84 @@
+# ==============================================================================
+# AI-OS Doctor - Multi-Container Docker Orchestration
+# Services: FastAPI Backend + PostgreSQL 15 Relational DB + Nginx Reverse Proxy
+# ==============================================================================
+
+version: '3.8'
+
+services:
+  # -------------------------------------------------------------
+  # 1. PostgreSQL Relational Database Service
+  # -------------------------------------------------------------
+  db:
+    image: postgres:15-alpine
+    container_name: ai-os-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ai_os_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ai_os_secret_password}
+      POSTGRES_DB: ${POSTGRES_DB:-ai_os_doctor}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-ai_os_user} -d $${POSTGRES_DB:-ai_os_doctor}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - ai_os_net
+
+  # -------------------------------------------------------------
+  # 2. FastAPI Backend & ML Diagnostic Engine
+  # -------------------------------------------------------------
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: ai-os-backend
+    restart: unless-stopped
+    environment:
+      APP_NAME: "AI-OS-Doctor"
+      APP_ENV: "production"
+      DEBUG: "false"
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-ai_os_user}:${POSTGRES_PASSWORD:-ai_os_secret_password}@db:5432/${POSTGRES_DB:-ai_os_doctor}"
+      SECRET_KEY: ${SECRET_KEY:-supersecret-capstone-jwt-key-prod-32-chars-long}
+      AGENT_INGESTION_KEY: ${AGENT_INGESTION_KEY:-dev-agent-key-secret-9876543210}
+      ACCESS_TOKEN_EXPIRE_MINUTES: "1440"
+      ALLOWED_ORIGINS: "http://localhost,http://127.0.0.1,http://localhost:8000,http://localhost:80"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ai_os_net
+
+  # -------------------------------------------------------------
+  # 3. Nginx Edge Reverse Proxy & Rate Limiter
+  # -------------------------------------------------------------
+  nginx:
+    image: nginx:alpine
+    container_name: ai-os-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - ai_os_net
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  ai_os_net:
+    driver: bridge
+
